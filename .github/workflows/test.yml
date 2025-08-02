@@ -1,0 +1,14 @@
+name: Run integration tests
+
+on:
+  repository_dispatch:
+    types: [service-updated]
+
+jobs:
+  log-payload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log full event payload
+        run: |
+          echo "### Event received via repository_dispatch"
+          echo "Service: ${{ github.event.client_payload.service }}"
